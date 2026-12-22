@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>PEAKVIA — E-mail megerősítés</title>
+  <style>
+    :root {
+      --bg: #070B12;
+      --surface: #121A27;
+      --text: #F2F6FB;
+      --muted: #A9B6C7;
+      --sky: #8CCBFF;
+      --border: rgba(148, 186, 230, 0.14);
+      --danger: #FF7A86;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 28rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+    .brand {
+      color: var(--sky);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 16px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 1.5rem;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    h1.is-error { color: var(--danger); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <p class="brand">PEAKVIA</p>
+      <h1 id="title">E-mail megerősítés</h1>
+      <p id="message">Ha a PEAKVIA megerősítő levelének gombjával érkeztél, térj vissza az alkalmazásba, és jelentkezz be.</p>
+    </div>
+  </main>
+  <script>
+    (function () {
+      // 2026-12-21: PEAKVIA-márka, HU/EN, külön szöveg a lejárt/felhasznált linkre (error_code=otp_expired).
+      // Siker CSAK a hash-ben kapott access_token + type ∈ {signup, email_change, email} együttesére (audit L-3).
+      // A tokent tartalmazó hash-t ÉS a query-t (code, token_hash, type, error…) azonnal eltávolítjuk (audit L-5).
+      var T = {
+        hu: {
+          okTitle: "Sikeres megerősítés! ✅",
+          okSignup: "Az e-mail címed meg van erősítve. Térj vissza a PEAKVIA alkalmazásba, és jelentkezz be.",
+          okEmailChange: "Az e-mail-cím módosítását megerősítetted. Térj vissza a PEAKVIA alkalmazásba.",
+          halfTitle: "Még egy lépés",
+          half: "Ezt a címet megerősítetted. Az e-mail-cím módosításához a másik címedre küldött levelet is meg kell erősítened.",
+          recoveryTitle: "Jelszó-visszaállítás",
+          recovery: "Ez jelszó-visszaállító link, a jelszavad még NEM változott. Az új jelszót az alkalmazásban add meg a levélben kapott kóddal, vagy kérj új jelszó-visszaállító e-mailt.",
+          magicTitle: "Bejelentkezési link",
+          magic: "Ez bejelentkezési link. Térj vissza a PEAKVIA alkalmazásba, és ott jelentkezz be.",
+          neutralTitle: "E-mail megerősítés",
+          neutral: "Ha a PEAKVIA megerősítő levelének gombjával érkeztél, térj vissza az alkalmazásba, és jelentkezz be.",
+          errTitle: "A megerősítés nem sikerült",
+          expired: "A link lejárt vagy már felhasználták. Az alkalmazásban kérj új megerősítő e-mailt (Megerősítő levél újraküldése), vagy próbálj bejelentkezni, ha már megerősítetted.",
+          denied: "A megerősítést nem lehetett elvégezni. Kérj új megerősítő e-mailt az alkalmazásban.",
+          docTitle: "PEAKVIA — E-mail megerősítés"
+        },
+        en: {
+          okTitle: "Email confirmed ✅",
+          okSignup: "Your email address is confirmed. Go back to the PEAKVIA app and sign in.",
+          okEmailChange: "You have confirmed your email address change. Go back to the PEAKVIA app.",
+          halfTitle: "One more step",
+          half: "You have confirmed this address. To complete the change, also confirm the email sent to your other address.",
+          recoveryTitle: "Password reset",
+          recovery: "This is a password reset link; your password has NOT been changed yet. Set your new password in the app with the code from the email, or request a new password reset email.",
+          magicTitle: "Sign-in link",
+          magic: "This is a sign-in link. Go back to the PEAKVIA app and sign in there.",
+          neutralTitle: "Email confirmation",
+          neutral: "If you arrived here from the button in a PEAKVIA confirmation email, go back to the app and sign in.",
+          errTitle: "Confirmation failed",
+          expired: "This link has expired or has already been used. Request a new confirmation email in the app, or try signing in if you have already confirmed.",
+          denied: "The confirmation could not be completed. Request a new confirmation email in the app.",
+          docTitle: "PEAKVIA — Email confirmation"
+        }
+      };
+      var lang = /^hu\b/i.test(navigator.language || "hu") ? "hu" : "en";
+      var t = T[lang];
+      document.documentElement.lang = lang;
+      document.title = t.docTitle;
+      var titleEl = document.getElementById("title");
+      var msgEl = document.getElementById("message");
+
+      var query = new URLSearchParams(window.location.search || "");
+      var hash = new URLSearchParams((window.location.hash || "").replace(/^#/, ""));
+      if (window.location.hash || window.location.search) {
+        history.replaceState(null, "", window.location.pathname);
+      }
+      function show(title, msg, isErr) {
+        titleEl.textContent = title;
+        msgEl.textContent = msg;
+        if (isErr) titleEl.classList.add("is-error");
+      }
+      function errParam(name) { return hash.get(name) || query.get(name) || ""; }
+      if (errParam("error") || errParam("error_description") || errParam("error_code")) {
+        var expired = errParam("error_code") === "otp_expired" || /expired|invalid/i.test(errParam("error_description"));
+        show(t.errTitle, expired ? t.expired : t.denied, true);
+        return;
+      }
+      var type = hash.get("type");
+      var hasToken = !!hash.get("access_token");
+      if (hasToken && (type === "signup" || type === "email")) return show(t.okTitle, t.okSignup);
+      if (hasToken && type === "email_change") return show(t.okTitle, t.okEmailChange);
+      if (hash.get("message") || query.get("message")) return show(t.halfTitle, t.half);
+      if (type === "recovery") return show(t.recoveryTitle, t.recovery);
+      if (type === "magiclink") return show(t.magicTitle, t.magic);
+      show(t.neutralTitle, t.neutral);
+    })();
+  </script>
+</body>
+</html>

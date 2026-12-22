@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>PEAKVIA — Új jelszó</title>
+  <style>
+    :root {
+      --bg: #08090B;
+      --surface: #15171B;
+      --text: #F2F0EA;
+      --muted: #A8ADB8;
+      --accent: #3DDBC6;
+      --on-accent: #04211D;
+      --border: rgba(242, 240, 234, 0.12);
+      --danger: #FF7A5C;
+      --graphite: #2A2F38;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 28rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+    .brand {
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 16px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 1.5rem;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+    h1.is-error { color: var(--danger); }
+    p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+    input {
+      width: 100%;
+      margin: 0 0 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--graphite);
+      color: var(--text);
+      font-size: 1rem;
+    }
+    input:focus {
+      outline: 2px solid rgba(61, 219, 198, 0.45);
+      border-color: var(--accent);
+    }
+    .helper {
+      margin: -8px 0 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    button {
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px 16px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    .error {
+      color: var(--danger);
+      font-size: 0.92rem;
+      margin: 0 0 12px;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <p class="brand">PEAKVIA</p>
+      <h1 id="title">Új jelszó</h1>
+      <p id="message">Add meg az új jelszavadat. Legalább 8 karakter, betű és szám.</p>
+      <form id="form" class="hidden" autocomplete="off">
+        <label id="l-password" for="password">Új jelszó</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" required />
+        <p id="helper" class="helper">Legalább 8 karakter, betű és szám</p>
+        <label id="l-confirm" for="confirm">Új jelszó újra</label>
+        <input id="confirm" name="confirm" type="password" autocomplete="new-password" required />
+        <p id="error" class="error hidden" role="alert"></p>
+        <button id="submit" type="submit">Jelszó mentése</button>
+      </form>
+    </div>
+  </main>
+  <script>
+    (function () {
+      // 2026-12-21 (audit L-5/L-6): HU/EN; a projektet a hozzáférési token kiállítója (JWT iss) választja ki, nem a
+      // query-paraméter (egy production-token így nem kerülhet a staging-projekthez); ismeretlen kiállító → hibaoldal.
+      // A tokenes hash-t és a query-t azonnal töröljük a címsorból.
+      var PROJECTS = [
+        { url: "https://nivkzxnatsmwythhhmgm.supabase.co", key: "sb_publishable_sPYa1ZOADLqC4NOYsRxxvw_7l0HLnHb" },
+        { url: "https://ogabeptoaocwmsqpydlk.supabase.co", key: "sb_publishable_bPQQm6HJrm4PN4ht0Olqqg_VI6Mh9lJ" }
+      ];
+      var T = {
+        hu: {
+          docTitle: "PEAKVIA — Új jelszó", title: "Új jelszó", intro: "Add meg az új jelszavadat. Legalább 8 karakter, betű és szám.",
+          lPassword: "Új jelszó", lConfirm: "Új jelszó újra", helper: "Legalább 8 karakter, betű és szám", submit: "Jelszó mentése",
+          errTitle: "A link lejárt vagy már felhasználták",
+          errMsg: "A link lejárt vagy már felhasználták. Kérj új jelszó-visszaállító e-mailt az alkalmazásban (Bejelentkezés → Elfelejtett jelszó).",
+          okTitle: "Kész!", okMsg: "Térj vissza a PEAKVIA alkalmazásba, és lépj be az új jelszóval.",
+          tooShort: "A jelszónak legalább 8 karakternek kell lennie.", needMix: "A jelszónak tartalmaznia kell betűt és számot.",
+          mismatch: "A két jelszó nem egyezik.", same: "Az új jelszó nem egyezhet a régivel.",
+          weak: "A jelszó túl gyenge. Válassz hosszabb, betűt és számot is tartalmazó jelszót.",
+          aal: "A fiókodon kétlépcsős azonosítás van bekapcsolva. A jelszót az alkalmazásban, bejelentkezés után változtasd meg.",
+          rate: "Túl sok próbálkozás. Várj egy percet, majd próbáld újra.",
+          generic: function (st) { return "A mentés nem sikerült (HTTP " + st + "). Próbáld újra, vagy kérj új linket az alkalmazásban."; },
+          network: "Hálózati hiba. Próbáld újra."
+        },
+        en: {
+          docTitle: "PEAKVIA — New password", title: "New password", intro: "Enter your new password. At least 8 characters, with letters and numbers.",
+          lPassword: "New password", lConfirm: "New password again", helper: "At least 8 characters, letters and numbers", submit: "Save password",
+          errTitle: "This link has expired or has already been used",
+          errMsg: "This link has expired or has already been used. Request a new password reset email in the app (Sign in → Forgot password).",
+          okTitle: "Done!", okMsg: "Go back to the PEAKVIA app and sign in with your new password.",
+          tooShort: "The password must be at least 8 characters long.", needMix: "The password must contain letters and numbers.",
+          mismatch: "The two passwords do not match.", same: "The new password must be different from the old one.",
+          weak: "This password is too weak. Choose a longer one with letters and numbers.",
+          aal: "Two-step verification is enabled on your account. Change your password in the app after signing in.",
+          rate: "Too many attempts. Wait a minute, then try again.",
+          generic: function (st) { return "Saving failed (HTTP " + st + "). Try again, or request a new link in the app."; },
+          network: "Network error. Please try again."
+        }
+      };
+      var lang = /^hu\b/i.test(navigator.language || "hu") ? "hu" : "en";
+      var t = T[lang];
+      document.documentElement.lang = lang;
+      document.title = t.docTitle;
+      function setText(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
+      setText("title", t.title); setText("message", t.intro); setText("l-password", t.lPassword);
+      setText("l-confirm", t.lConfirm); setText("helper", t.helper); setText("submit", t.submit);
+
+      function passwordClientError(password) {
+        if (password.length < 8) return t.tooShort;
+        if (!/[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]/.test(password) || !/\d/.test(password)) return t.needMix;
+        return null;
+      }
+      function showErrorPage() {
+        setText("title", t.errTitle);
+        document.getElementById("title").classList.add("is-error");
+        setText("message", t.errMsg);
+        document.getElementById("form").classList.add("hidden");
+      }
+      function showSuccess() {
+        setText("title", t.okTitle);
+        document.getElementById("title").classList.remove("is-error");
+        setText("message", t.okMsg);
+        document.getElementById("form").classList.add("hidden");
+      }
+      function projectForToken(token) {
+        try {
+          var part = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+          while (part.length % 4) part += "=";
+          var iss = String(JSON.parse(atob(part)).iss || "");
+          for (var i = 0; i < PROJECTS.length; i++) {
+            if (iss === PROJECTS[i].url + "/auth/v1") return PROJECTS[i];
+          }
+        } catch (e) { /* hibás token → nincs projekt */ }
+        return null;
+      }
+
+      var query = new URLSearchParams(window.location.search || "");
+      var hash = new URLSearchParams((window.location.hash || "").replace(/^#/, ""));
+      if (window.location.hash || window.location.search) {
+        history.replaceState(null, "", window.location.pathname);
+      }
+      var accessToken = hash.get("access_token");
+      var type = hash.get("type");
+      var hasErr = query.has("error") || query.has("error_description") || hash.has("error") || hash.has("error_description");
+      var cfg = accessToken ? projectForToken(accessToken) : null;
+      if (hasErr || !accessToken || type !== "recovery" || !cfg) {
+        showErrorPage();
+        return;
+      }
+
+      document.getElementById("form").classList.remove("hidden");
+      var form = document.getElementById("form");
+      var errorEl = document.getElementById("error");
+      var submitBtn = document.getElementById("submit");
+      function fail(msg) { errorEl.textContent = msg; errorEl.classList.remove("hidden"); submitBtn.disabled = false; }
+
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        errorEl.classList.add("hidden");
+        var password = document.getElementById("password").value;
+        var confirm = document.getElementById("confirm").value;
+        if (password !== confirm) return fail(t.mismatch);
+        var pwErr = passwordClientError(password);
+        if (pwErr) return fail(pwErr);
+        submitBtn.disabled = true;
+        fetch(cfg.url + "/auth/v1/user", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json", apikey: cfg.key, Authorization: "Bearer " + accessToken },
+          body: JSON.stringify({ password: password })
+        }).then(function (res) {
+          return res.json().then(function (body) { return { ok: res.ok, body: body, status: res.status }; })
+            .catch(function () { return { ok: res.ok, body: null, status: res.status }; });
+        }).then(function (result) {
+          if (!result.ok) {
+            var code = result.body && (result.body.error_code || result.body.code);
+            if (code === "same_password") return fail(t.same);
+            if (code === "weak_password") return fail(t.weak);
+            if (code === "insufficient_aal") return fail(t.aal);
+            if (result.status === 429) return fail(t.rate);
+            if (result.status === 401 || result.status === 403 || code === "session_expired" || code === "bad_jwt") return showErrorPage();
+            return fail(t.generic(result.status));
+          }
+          fetch(cfg.url + "/auth/v1/logout", { method: "POST", headers: { apikey: cfg.key, Authorization: "Bearer " + accessToken } })
+            .catch(function () {});
+          showSuccess();
+        }).catch(function () { fail(t.network); });
+      });
+    })();
+  </script>
+</body>
+</html>
