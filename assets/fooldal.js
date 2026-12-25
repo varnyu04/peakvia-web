@@ -1,5 +1,5 @@
 // Főoldal: képernyőváltó, megjelenés-választó, béta-jelentkezés.
-// A jelentkezés NEM kerül szerverre: a látogató saját leveleként megy a support@peakvia.hu címre.
+// A jelentkezés a PEAKVIA EU-s Supabase-listájába kerül. Az oldal csak beírni tud; a listát nem olvashatja. A kulcs nyilvános azonosító.
 (function(){
   var root=document.documentElement,$=function(s){return document.querySelector(s)},all=function(s){return [].slice.call(document.querySelectorAll(s))};
   root.classList.add('js');
@@ -27,37 +27,30 @@
   })});
 
   // --- Jelentkezés ---
-  var form=$('#jelentkezes'),done=$('#kesz'),email=$('#gmail'),TO='support@peakvia.hu',SUBJ='Jelentkezés a PEAKVIA zárt bétára';
-  function err(id,msg){var e=document.getElementById(id);e.textContent=msg;e.hidden=!msg;return !msg}
-  function letter(own){
-    var phone=form.elements.telefon.value;
-    return ['Szia!','','Szeretnék részt venni a PEAKVIA zárt bétájában.','',
-      own?'Gmail-címem: '+email.value.trim():'A meghívót arra a Gmail-címre kérem, amelyikről ezt a levelet küldöm.',
-      'Telefonom: '+phone,'Edzőként is részt vennék: '+(form.elements.edzo.checked?'igen':'nem'),'Elmúltam 18 éves.'].join('\n');
+  var API='https://nivkzxnatsmwythhhmgm.supabase.co/rest/v1/rpc/beta_apply',KEY='sb_publishable_sPYa1ZOADLqC4NOYsRxxvw_7l0HLnHb';
+  var form=$('#jelentkezes'),done=$('#kesz'),email=$('#gmail'),btn=$('#kuld'),busy=false;
+  function err(id,msg){var e=document.getElementById(id);e.textContent=msg;e.hidden=!msg}
+  function send(body){
+    var stop=new AbortController(),t=setTimeout(function(){stop.abort()},15000);
+    return fetch(API,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body),signal:stop.signal,credentials:'omit',referrerPolicy:'no-referrer'})
+      .then(function(r){if(!r.ok)throw new Error('http');return r.json()}).then(function(j){return j&&j.status}).finally(function(){clearTimeout(t)});
   }
   form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var okMail=/^[a-z0-9][a-z0-9.+_-]*@(gmail|googlemail)\.com$/i.test(email.value.trim()),okPhone=!!form.elements.telefon.value,okAge=form.elements.kor.checked;
+    e.preventDefault();if(busy)return;
+    var cim=email.value.trim().toLowerCase(),okMail=cim.length<=254&&/^[a-z0-9][a-z0-9.+_-]*@(gmail|googlemail)\.com$/.test(cim),phone=form.elements.telefon.value,okAge=form.elements.kor.checked;
     err('e-gmail',okMail?'':'Gmail-címet adj meg, például nev@gmail.com.');email.setAttribute('aria-invalid',!okMail);
-    err('e-telefon',okPhone?'':'Válaszd ki, milyen telefonod van.');
-    err('e-kor',okAge?'':'A bétában csak 18 éves kortól lehet részt venni.');
+    err('e-telefon',phone?'':'Válaszd ki, milyen telefonod van.');
+    err('e-kor',okAge?'':'A bétában csak 18 éves kortól lehet részt venni.');err('e-kuld','');
     if(!okMail)return email.focus();
-    if(!okPhone)return form.elements.telefon[0].focus();
+    if(!phone)return form.elements.telefon[0].focus();
     if(!okAge)return form.elements.kor.focus();
-    var text=letter(true),q=encodeURIComponent;
-    $('#cimed').textContent=email.value.trim();$('#level').textContent=text;
-    $('#m-app').href='mailto:'+TO+'?subject='+q(SUBJ)+'&body='+q(text.replace(/\n/g,'\r\n'));
-    // A webes Gmail-hivatkozásba nem kerül bele a cím: a feladó úgyis az.
-    $('#m-web').href='https://mail.google.com/mail/?view=cm&fs=1&to='+q(TO)+'&su='+q(SUBJ)+'&body='+q(letter(false));
-    var touch=matchMedia('(pointer:coarse)').matches;
-    $('#m-app').classList.toggle('primary',touch);$('#m-web').classList.toggle('primary',!touch);var w=$('#m-web'),k=$('#m-app');w.parentNode.insertBefore(touch?k:w,touch?w:k);
-    form.hidden=true;done.hidden=false;$('#kesz-cim').focus();
+    busy=true;btn.disabled=true;btn.textContent='Küldés…';
+    send({p_email:cim,p_platform:phone.toLowerCase(),p_adult:true,p_coach:form.elements.edzo.checked}).then(function(status){
+      if(status==='ok'){$('#cimed').textContent=cim;form.hidden=true;done.hidden=false;$('#kesz-cim').focus();return}
+      err('e-kuld',status==='busy'?'Most sokan jelentkeznek. Várj egy percet, és próbáld újra.':'Ezt a címet nem tudtuk elfogadni. Nézd át, amit beírtál.');
+    }).catch(function(){
+      err('e-kuld','Nem sikerült elküldeni. Nézd meg az internetkapcsolatodat, és próbáld újra. Ha így sem megy, írj a support@peakvia.hu címre.');
+    }).then(function(){busy=false;btn.disabled=false;btn.textContent='Jelentkezem';if(!form.hidden)btn.focus()});
   });
-  $('#vissza').addEventListener('click',function(){done.hidden=true;form.hidden=false;email.focus()});
-  $('#masol').addEventListener('click',function(){
-    var b=this,t='Címzett: '+TO+'\nTárgy: '+SUBJ+'\n\n'+letter(true);
-    function msg(s){b.textContent=s;setTimeout(function(){b.textContent='Szöveg másolása'},2500)}
-    if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){msg('Másolva')},function(){msg('Nem sikerült, jelöld ki kézzel')});
-    else msg('Nem sikerült, jelöld ki kézzel');
-  });
+  $('#vissza').addEventListener('click',function(){done.hidden=true;form.hidden=false;email.focus();email.select()});
 })();

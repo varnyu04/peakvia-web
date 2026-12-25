@@ -110,7 +110,7 @@ fieldset.field{border:0;margin:0;padding:0}
 .err{color:var(--danger);font-size:14px;font-weight:600;margin:7px 0 0}
 .form .btn,.done .btn{width:100%}
 .done{display:grid;gap:14px}.done h3{font:800 24px/1.15 var(--head);margin:0;letter-spacing:-.02em}.done p{margin:0;color:var(--muted)}
-.letter{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:16px 18px;border-radius:16px;background:var(--elevated);font:500 15px/1.55 Inter,sans-serif}
+.btn:disabled{opacity:.6;cursor:default}
 
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,84px);align-items:start}
 @media (max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}

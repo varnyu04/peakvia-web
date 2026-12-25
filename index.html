@@ -124,7 +124,7 @@
       <h2>Jelentkezz a zárt bétára</h2>
       <p class="sub">Ingyenes, és bármikor kiszállhatsz. Készülő app, ezért hibázhat: pont ezeket keressük veled.</p>
       <ol class="trail">
-        <li><h3>Jelentkezel a Gmail-címeddel</h3><p>A jelentkezés egy levél, amelyet a saját Gmailedből küldesz nekünk.</p></li>
+        <li><h3>Beírod a Gmail-címedet</h3><p>Egy gombnyomás, és kész. Levelet nem kell írnod.</p></li>
         <li><h3>Megkapod a feltételeket</h3><p>Ha van hely, levélben elküldjük a tesztelői megállapodást. Egy válasszal fogadod el.</p></li>
         <li><h3>Jön a telepítési link és a kódod</h3><p>A meghívókód csak a tiéd, és egyszer használható.</p></li>
         <li><h3>Telepíted, és indulhat az első edzés</h3><p>Lépésről lépésre leírtuk <a href="telepites.html#iphone">iPhone-ra</a> és <a href="telepites.html#android">Androidra</a> is.</p></li>
@@ -149,19 +149,17 @@
           <p class="err" id="e-kor" role="alert" hidden></p>
           <label class="check"><input type="checkbox" name="edzo"><span>Edző vagyok, az edzői módot is kipróbálnám. (Nem kötelező.)</span></label>
         </div>
-        <button class="btn primary" type="submit">Jelentkezés levélben</button>
-        <p class="small" style="margin:0">A címedet és a telefonod típusát csak a meghíváshoz és a teszt szervezéséhez használjuk, hirdetést nem küldünk rá. A leveledet a Zoho postafiókunk fogadja; ha meghívunk, a címed az Apple-höz vagy a Google-höz kerül, hogy telepíthess. Ha nem kapsz helyet, vagy meggondolod magad, legfeljebb 30 napig őrizzük. Törlést bármikor kérhetsz: support@peakvia.hu. Kezelő: Varju Márk egyéni vállalkozó (<a href="impresszum.html">impresszum</a>, <a href="adatkezeles.html">jogaid és az app adatkezelése</a>).</p>
+        <button class="btn primary" type="submit" id="kuld">Jelentkezem</button>
+        <p class="err" id="e-kuld" role="alert" hidden></p>
+        <p class="small" style="margin:0">A címedet és a telefonod típusát csak a meghíváshoz és a teszt szervezéséhez használjuk, hirdetést nem küldünk rá. Ezt a te kérésedre, a tesztelői megállapodás előkészítéséhez tesszük (GDPR 6. cikk (1) b) pont). A jelentkezésed az EU-ban lévő Supabase adatbázisunkba kerül; ha meghívunk, a címed az Apple-höz vagy a Google-höz kerül, hogy telepíthess. Ha nem kapsz helyet, vagy meggondolod magad, legfeljebb 30 napig őrizzük. Törlést bármikor kérhetsz: support@peakvia.hu. Kezelő: Varju Márk egyéni vállalkozó (<a href="impresszum.html">impresszum</a>, <a href="adatkezeles.html">jogaid és az app adatkezelése</a>).</p>
       </form>
-      <noscript><p class="note">Az űrlaphoz JavaScript kell. Enélkül írj a Gmail-címedről a <a href="mailto:support@peakvia.hu">support@peakvia.hu</a> címre: milyen telefonod van, és hogy elmúltál-e 18 éves.</p></noscript>
+      <noscript><p class="note">Az űrlaphoz JavaScript kell. Enélkül írj nekünk a <a href="mailto:support@peakvia.hu">support@peakvia.hu</a> címre: milyen telefonod van, és hogy elmúltál-e 18 éves.</p></noscript>
       <div class="done" id="kesz" hidden>
-        <h3 id="kesz-cim" tabindex="-1">Már csak el kell küldened</h3>
-        <p>Nyisd meg a levelet, és nyomd meg a Küldés gombot. Enélkül nem kapjuk meg a jelentkezésed. Erről a címről küldd: <strong id="cimed" style="color:var(--text);overflow-wrap:anywhere"></strong></p>
-        <a class="btn" id="m-web" target="_blank" rel="noopener noreferrer">Megnyitás a Gmail weboldalán</a>
-        <a class="btn" id="m-app">Megnyitás a levelezőappban</a>
-        <p class="small" style="margin:6px 0 0">Nem nyílik meg? Másold ki, és küldd el a support@peakvia.hu címre:</p>
-        <pre class="letter" id="level"></pre>
-        <button class="btn" type="button" id="masol">Szöveg másolása</button>
-        <button class="btn" type="button" id="vissza">Vissza az űrlaphoz</button>
+        <h3 id="kesz-cim" tabindex="-1">Megkaptuk a jelentkezésed</h3>
+        <p>Ezt a címet írtuk fel: <strong id="cimed" style="color:var(--text);overflow-wrap:anywhere"></strong></p>
+        <p>Más dolgod most nincs. Ha van hely, erre a címre írunk a support@peakvia.hu címről. Nézd meg a levélszemét mappát is.</p>
+        <a class="btn" href="telepites.html">Így fogod telepíteni</a>
+        <button class="btn" type="button" id="vissza">Elírtam, másik címet adok meg</button>
       </div>
     </div>
   </div>
