@@ -4,14 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#08090B" />
+  <meta name="theme-color" content="#0A0A0C" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="referrer" content="no-referrer" />
   <title>PEAKVIA — Új jelszó</title>
   <!-- 2026-12-22: prémium dizájn (docs/infra/aws-ses-2026-12-16/140). A token-, projekt- és Auth-hívás-kezelés változatlan; külső erőforrás nincs. -->
   <style>
     :root {
-      --bg: #07090B;
+      --bg: #0A0A0C;
       --surface: rgba(21, 25, 30, 0.86);
       --surface2: rgba(13, 16, 19, 0.92);
       --field: rgba(255, 255, 255, 0.035);
@@ -20,10 +20,10 @@
       --text: #F3F5F7;
       --muted: #AAB1BA;
       --dim: #7C848E;
-      --mint: #45D2A8;
-      --mint-hi: #5FE6C0;
-      --mint-soft: rgba(69, 210, 168, 0.12);
-      --on-mint: #04120D;
+      --mint: #8AAEFF;
+      --mint-hi: #A9C3FF;
+      --mint-soft: rgba(37, 99, 235, 0.12);
+      --on-mint: #FFFFFF;
       --danger: #FF7A6B;
       --danger-soft: rgba(255, 122, 107, 0.12);
       --warn: #F3C969;
@@ -46,8 +46,8 @@
 
     .bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
     .bg::before, .bg::after { content: ""; position: absolute; border-radius: 50%; filter: blur(10px); }
-    .bg::before { width: 760px; height: 760px; top: -320px; right: -220px; background: radial-gradient(closest-side, rgba(69, 210, 168, 0.16), transparent); }
-    .bg::after { width: 620px; height: 620px; bottom: -300px; left: -240px; background: radial-gradient(closest-side, rgba(31, 122, 94, 0.18), transparent); }
+    .bg::before { width: 760px; height: 760px; top: -320px; right: -220px; background: radial-gradient(closest-side, rgba(37, 99, 235, 0.16), transparent); }
+    .bg::after { width: 620px; height: 620px; bottom: -300px; left: -240px; background: radial-gradient(closest-side, rgba(37, 99, 235, 0.18), transparent); }
     .grid {
       position: absolute; inset: 0;
       background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
@@ -60,7 +60,7 @@
     header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: 1120px; margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) 22px 18px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 800; letter-spacing: 0.12em; font-size: 15px; }
     .brand:hover { text-decoration: none; }
-    .logo { width: 36px; height: 36px; border-radius: 10px; background: #080B0A; border: 1px solid var(--line2); display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); }
+    .logo { width: 36px; height: 36px; border-radius: 10px; background: #0A0A0C; border: 1px solid var(--line2); display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); }
     .logo svg { width: 28px; height: 28px; }
     .lang { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--line2); border-radius: 999px; background: rgba(255, 255, 255, 0.03); }
     .lang button { appearance: none; border: 0; background: transparent; color: var(--dim); font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; padding: 6px 11px; border-radius: 999px; cursor: pointer; transition: color 0.2s, background 0.2s; }
@@ -78,7 +78,7 @@
       animation: rise 0.6s var(--ease) both; overflow: hidden;
     }
     .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--accent-line, var(--mint)), transparent); opacity: 0.85; }
-    .badge { position: relative; width: 72px; height: 72px; margin: 0 0 24px; border-radius: 22px; display: grid; place-items: center; background: var(--badge-bg, var(--mint-soft)); color: var(--badge-fg, var(--mint)); border: 1px solid var(--badge-line, rgba(69, 210, 168, 0.28)); }
+    .badge { position: relative; width: 72px; height: 72px; margin: 0 0 24px; border-radius: 22px; display: grid; place-items: center; background: var(--badge-bg, var(--mint-soft)); color: var(--badge-fg, var(--mint)); border: 1px solid var(--badge-line, rgba(37, 99, 235, 0.28)); }
     .badge svg { width: 34px; height: 34px; display: none; }
     .badge::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 1px solid currentColor; opacity: 0; }
     .state-form .i-lock, .state-ok .i-ok, .state-err .i-err { display: block; }
@@ -106,7 +106,7 @@
       transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
     input:hover { border-color: rgba(255, 255, 255, 0.22); }
-    input:focus { outline: none; border-color: var(--mint); background: rgba(69, 210, 168, 0.04); box-shadow: 0 0 0 4px rgba(69, 210, 168, 0.14); }
+    input:focus { outline: none; border-color: var(--mint); background: rgba(37, 99, 235, 0.04); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14); }
     .eye {
       position: absolute; right: 6px; top: 6px; width: 40px; height: 40px; border-radius: 10px;
       display: grid; place-items: center; border: 0; background: transparent; color: var(--dim); cursor: pointer;
@@ -130,7 +130,7 @@
     .reqs li.helper::before { display: none; }
     .reqs li::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.22); box-sizing: border-box; transition: all 0.25s var(--ease); }
     .reqs li.met { color: var(--text); }
-    .reqs li.met::before { border-color: var(--mint); background: var(--mint); box-shadow: inset 0 0 0 3.5px #10261F; }
+    .reqs li.met::before { border-color: var(--mint); background: var(--mint); box-shadow: inset 0 0 0 3.5px #10182B; }
     .error {
       margin: 0 0 16px; padding: 12px 14px; border-radius: 12px;
       color: #FFD7D1; background: var(--danger-soft); border: 1px solid rgba(255, 122, 107, 0.3); font-size: 14.5px; line-height: 1.5;
@@ -140,17 +140,17 @@
       position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
       min-height: 54px; padding: 14px 20px; border-radius: 14px; cursor: pointer;
       font: inherit; font-size: 16px; font-weight: 700; letter-spacing: 0.01em;
-      background: linear-gradient(180deg, var(--mint-hi), var(--mint)); color: var(--on-mint);
+      background: linear-gradient(120deg, #2563EB, #1C47C9); color: var(--on-mint);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 10px 28px rgba(69, 210, 168, 0.22), 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.22), 0 1px 0 rgba(255, 255, 255, 0.35) inset;
       transition: transform 0.15s var(--ease), box-shadow 0.2s, filter 0.2s, opacity 0.2s;
     }
     a.btn:hover { text-decoration: none; }
-    .btn:hover { filter: brightness(1.05); box-shadow: 0 14px 34px rgba(69, 210, 168, 0.3), 0 1px 0 rgba(255, 255, 255, 0.35) inset; }
+    .btn:hover { filter: brightness(1.05); box-shadow: 0 14px 34px rgba(37, 99, 235, 0.3), 0 1px 0 rgba(255, 255, 255, 0.35) inset; }
     .btn:active { transform: translateY(1px) scale(0.995); }
     .btn:disabled { cursor: default; opacity: 0.8; filter: none; }
     .btn svg { width: 18px; height: 18px; }
-    .spinner { display: none; width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(4, 18, 13, 0.25); border-top-color: var(--on-mint); animation: spin 0.8s linear infinite; }
+    .spinner { display: none; width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(255, 255, 255, 0.3); border-top-color: var(--on-mint); animation: spin 0.8s linear infinite; }
     .btn.is-loading .spinner { display: block; }
     .secure { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px 0 0; color: var(--dim); font-size: 12.5px; text-align: center; }
     .secure svg { width: 14px; height: 14px; flex: none; }
@@ -185,7 +185,7 @@
   <header class="top">
     <a class="brand" href="/" aria-label="PEAKVIA">
       <span class="logo" aria-hidden="true">
-        <svg viewBox="200 320 640 380"><path d="M542 658 L672 498 L800 658" fill="none" stroke="#1F7A5E" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 658 L452 392 M492 392 L712 658" fill="none" stroke="#45D2A8" stroke-width="44" stroke-linecap="round"/><path d="M458 412 L510 455 L392 520 L575 585 L430 657" fill="none" stroke="#5FE6C0" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="472" cy="368" r="44" fill="#080B0A"/><circle cx="472" cy="368" r="30" fill="#5FE6C0"/></svg>
+        <svg viewBox="200 320 640 380"><path d="M542 658 L672 498 L800 658" fill="none" stroke="#7C7C84" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 658 L452 392 M492 392 L712 658" fill="none" stroke="#F5F5F7" stroke-width="44" stroke-linecap="round"/><path d="M458 412 L510 455 L392 520 L575 585 L430 657" fill="none" stroke="#F5F5F7" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="472" cy="368" r="44" fill="#0A0A0C"/><circle cx="472" cy="368" r="30" fill="#F5F5F7"/></svg>
       </span>
       PEAKVIA
     </a>

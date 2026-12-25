@@ -1,16 +1,18 @@
 <!doctype html>
-<html lang="hu">
+<html lang="hu" data-mode="dark" data-accent="blue">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PEAKVIA – edzés, étkezés és fejlődés egy alkalmazásban</title>
-<meta name="description" content="A PEAKVIA magyar edzés- és étkezéskövető mobilalkalmazás: edzésnapló, edzéstervek, gyakorlatkönyvtár, étkezési napló, kalóriaszámítás és fejlődéskövetés, edzői funkciókkal.">
-<meta name="theme-color" content="#08090b">
+<title>PEAKVIA – edzés és étkezés egy appban</title>
+<meta name="description" content="Magyar edzés- és étkezéskövető mobilalkalmazás. Jelentkezz a zárt béta tesztelői közé iPhone-nal vagy androidos telefonnal.">
+<meta name="theme-color" content="#0A0A0C">
+<link rel="canonical" href="https://peakvia.hu/">
 <link rel="icon" href="assets/peakvia-icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/peakvia-icon.png">
+<link rel="preload" href="assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
-<meta property="og:title" content="PEAKVIA">
-<meta property="og:description" content="Edzés, étkezés és fejlődés egy alkalmazásban.">
+<meta property="og:title" content="PEAKVIA – edzés és étkezés egy appban">
+<meta property="og:description" content="Magyar edzés- és étkezéskövető mobilalkalmazás. Jelentkezz a zárt béta tesztelői közé iPhone-nal vagy androidos telefonnal.">
 <meta property="og:image" content="https://peakvia.hu/assets/peakvia-icon.png">
 <meta property="og:locale" content="hu_HU">
 </head>
@@ -18,70 +20,85 @@
 <a class="skip" href="#tartalom">Ugrás a tartalomra</a>
 <header class="top">
   <div class="wrap nav">
-    <a class="brand" href="./"><img src="assets/peakvia-icon.png" alt="" width="34" height="34">PEAKVIA</a>
+    <a class="brand" href="./"><svg viewBox="200 330 630 360" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M800 657 672 500 545 657" stroke-opacity=".45" stroke-width="42"/><path d="M230 657 470 370 712 657" stroke-width="46"/><path d="M458 410 510 455 392 520 575 585 430 657" stroke-width="18"/><circle cx="471" cy="368" r="30" fill="currentColor" stroke="none"/></svg>PEAKVIA</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menü</button>
     <ul id="menu">
       <li><a href="#alkalmazas">Alkalmazás</a></li>
       <li><a href="#edzoknek">Edzőknek</a></li>
-      <li><a href="#booking">Booking</a></li>
-      <li><a href="#levelek">E-mailek</a></li>
+      <li><a href="telepites.html">Telepítés</a></li>
       <li><a href="#kapcsolat">Kapcsolat</a></li>
+      <li><a class="btn primary" href="#beta">Tesztelő leszek</a></li>
     </ul>
   </div>
 </header>
 
 <main id="tartalom">
 <div class="hero">
+  <svg class="peak" viewBox="0 0 240 270" aria-hidden="true">
+    <defs>
+      <radialGradient id="sun" cx="160" cy="92" r="96" gradientUnits="userSpaceOnUse"><stop style="stop-color:var(--accent);stop-opacity:var(--sun)"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></radialGradient>
+      <linearGradient id="far" x1="0" y1="120" x2="0" y2="232" gradientUnits="userSpaceOnUse"><stop style="stop-color:var(--rock);stop-opacity:.2"/><stop offset="1" style="stop-color:var(--rock);stop-opacity:0"/></linearGradient>
+      <linearGradient id="lit" x1="0" y1="72" x2="0" y2="240" gradientUnits="userSpaceOnUse"><stop style="stop-color:var(--rock);stop-opacity:.62"/><stop offset=".55" style="stop-color:var(--rock);stop-opacity:.24"/><stop offset="1" style="stop-color:var(--rock);stop-opacity:0"/></linearGradient>
+      <linearGradient id="shade" x1="0" y1="72" x2="0" y2="240" gradientUnits="userSpaceOnUse"><stop style="stop-color:var(--rock);stop-opacity:.34"/><stop offset=".55" style="stop-color:var(--rock);stop-opacity:.12"/><stop offset="1" style="stop-color:var(--rock);stop-opacity:0"/></linearGradient>
+    </defs>
+    <circle cx="160" cy="92" r="96" fill="url(#sun)"/>
+    <path d="M30 232 74 168 92 184 122 134 150 166 196 120 240 172V232Z" fill="url(#far)"/>
+    <path d="M160 72 144 100 150 112 126 142 132 156 84 240H170L158 190 172 158 156 128 166 104Z" fill="url(#lit)"/>
+    <path d="M160 72 166 104 156 128 172 158 158 190 170 240H240V186L214 152 206 156 184 112 176 110Z" fill="url(#shade)"/>
+    <g style="stroke:var(--accent)" fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M112 232C136 222 158 218 152 206C146 195 124 196 130 184C137 172 162 176 162 164C162 153 142 152 147 140C152 129 164 130 162 118C160 106 154 100 160 78" stroke-dasharray=".1 6"/><path d="M160 74V48"/></g>
+    <path d="M161 48 181 54.5 161 62Z" style="fill:var(--accent)"/>
+  </svg>
   <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">Magyar fejlesztésű fitneszalkalmazás</span>
-      <h1>Edzés, étkezés és fejlődés – <em>egy helyen.</em></h1>
-      <p class="lead">A PEAKVIA segít követni az edzéseidet, az étkezésedet és a fejlődésedet. Edzőként a klienseiddel is kapcsolatban maradhatsz.</p>
+    <div class="hero-copy">
+      <h1>Edzés és étkezés egy appban.</h1>
+      <p class="tagline">A PEAKVIA magyar nyelvű edzés- és étkezési napló. Most zárt bétában fut, és tesztelőket keresünk hozzá.</p>
+      <div class="stroke"></div>
       <div class="cta">
-        <a class="btn primary" href="#alkalmazas">Funkciók</a>
-        <a class="btn" href="#kapcsolat">Kapcsolat</a>
+        <a class="btn primary" href="#beta">Tesztelő leszek</a>
+        <a class="btn" href="telepites.html">Már van meghívóm</a>
       </div>
-      <p class="status"><span class="tag soon">Zárt tesztelés</span>&nbsp; Az iOS- és Android-alkalmazás jelenleg zárt tesztelés alatt áll; nyilvánosan még nem tölthető le.</p>
     </div>
-    <div class="hero-mark"><img src="assets/peakvia-icon.png" alt="PEAKVIA logó" width="320" height="320"></div>
+    <div class="phone"><img id="hero-shot" src="assets/kepek/home-dark-blue.webp" width="780" height="1688" alt="A PEAKVIA főképernyője: napi kalória, gyors gombok, mai edzés és heti cél"></div>
   </div>
 </div>
 
-<section id="alkalmazas">
+<section id="alkalmazas" class="beta">
   <div class="wrap">
-    <h2>A mobilalkalmazás</h2>
-    <p class="sub">Minden, ami a rendszeres edzéshez és a tudatos étkezéshez kell, magyar nyelven.</p>
-    <div class="cards">
-      <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></div>
-        <h3>Edzésnapló</h3>
-        <p>Rögzítsd a sorozatokat, ismétléseket és súlyokat. A korábbi edzéseid egy helyen, visszakereshetően.</p>
-      </article>
-      <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
-        <h3>Edzéstervek</h3>
-        <p>Készíts saját edzésterveket, és indítsd el őket egy koppintással. Az edzés végén elmentheted az új tervet.</p>
-      </article>
-      <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="6" r="2.5"/><path d="M12 9v6M8 21l4-6 4 6M7 12h10"/></svg></div>
-        <h3>Gyakorlatkönyvtár</h3>
-        <p>Válogass a gyakorlatok közül, és add hozzá őket az edzésedhez. A gyakorlatok egy részénél háromdimenziós mozdulat-bemutató is van.</p>
-      </article>
-      <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 11h14a7 7 0 0 1-14 0z"/><path d="M12 4v3"/></svg></div>
-        <h3>Étkezési napló</h3>
-        <p>Rögzítsd az étkezéseidet grammra vagy adagra. Az alkalmazás kiszámolja a kalóriát és a makrotápanyagokat.</p>
-      </article>
-      <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12"/></svg></div>
-        <h3>Ételkeresés és vonalkód</h3>
-        <p>Keress magyar nevű élelmiszerekre, vagy olvasd be a termék vonalkódját. Hiányzó termék kézzel is felvihető.</p>
-      </article>
-      <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg></div>
-        <h3>Fejlődéskövetés</h3>
-        <p>Testsúly, edzésmennyiség és célok – lásd, hogyan haladsz hétről hétre.</p>
-      </article>
+    <div class="feature">
+      <div>
+        <h2>Nézz körül benne</h2>
+        <p class="sub">Az app valódi képernyői, mintaadatokkal.</p>
+        <div class="tiles" role="tablist" aria-label="Az alkalmazás részei">
+          <button class="tile" type="button" role="tab" id="t-edzes" aria-controls="p-edzes" aria-selected="false" data-alt="Az app Edzés oldala: sportágválasztó, gyors indítás és edzéstervek" data-shot="assets/kepek/edzes.webp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M17 6v12M4 9v6M20 9v6M7 12h10"/></svg>Edzés</button>
+          <button class="tile" type="button" role="tab" id="t-etkezes" aria-controls="p-etkezes" aria-selected="false" data-alt="Az app Étkezés oldala: napi kalória, makrók, víz és étkezések" data-shot="assets/kepek/etkezes.webp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v6a3 3 0 0 0 6 0V3M8 3v18M19 3c-3 1-4 4-4 7v3h4zM19 13v8"/></svg>Étkezés</button>
+          <button class="tile" type="button" role="tab" id="t-haladas" aria-controls="p-haladas" aria-selected="false" data-alt="Az app Statisztikák oldala: edzésszám, volumen, edzésidő és heti oszlopok" data-shot="assets/kepek/statisztika.webp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-4M9.500 20v-8M15 20V8M20 20V4"/></svg>Haladás</button>
+          <button class="tile" type="button" role="tab" id="t-look" aria-controls="p-look" aria-selected="false" data-alt="Az app főképernyője a választott színekkel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 8l6-2M12 13l8.500-2M12 18l6-2"/></svg>Kinézet</button>
+        </div>
+        <div class="pane" id="p-edzes" role="tabpanel" aria-labelledby="t-edzes">
+          <h3>Írd fel a szettet, és mehet a következő</h3>
+          <p>Indíts üres edzést, vagy egy saját tervet egy koppintással.</p>
+          <ul class="ticks"><li>Sorozat, ismétlés és súly, visszakereshető előzményekkel</li><li>Gyakorlatok leírással, képpel és animációval</li><li>Futás, séta, kerékpár és túra rögzítése</li></ul>
+        </div>
+        <div class="pane" id="p-etkezes" role="tabpanel" aria-labelledby="t-etkezes">
+          <h3>Kalória és makrók fejszámolás nélkül</h3>
+          <p>Keress magyar nevű ételekre, és add meg grammban vagy adagban.</p>
+          <ul class="ticks"><li>Vonalkódolvasó a csomagolt termékekhez</li><li>Fotós ételfelismerés, ha külön hozzájárulsz</li><li>Napi vízfogyasztás egy gombbal</li></ul>
+        </div>
+        <div class="pane" id="p-haladas" role="tabpanel" aria-labelledby="t-haladas">
+          <h3>Lásd, mennyit haladtál</h3>
+          <p>Hétről hétre látod az edzéseid számát, a megmozgatott súlyt és a rekordjaidat.</p>
+          <ul class="ticks"><li>Fejlődés gyakorlatonként</li><li>Testsúly, testméretek és fejlődési fotók</li><li>Barátok, pacsi és kihívások, ha megosztod velük</li></ul>
+        </div>
+        <div class="pane" id="p-look" role="tabpanel" aria-labelledby="t-look">
+          <h3>Legyen olyan színű, amilyet szeretsz</h3>
+          <p>Az appban világos vagy sötét módot és három színt választhatsz. Próbáld ki itt: az egész oldal átvált.</p>
+          <div class="looks">
+            <fieldset><legend>Mód</legend><div class="seg"><label><input type="radio" name="mode" value="dark" checked><span>Sötét</span></label><label><input type="radio" name="mode" value="light"><span>Világos</span></label></div></fieldset>
+            <fieldset><legend>Szín</legend><div class="seg"><label><input type="radio" name="accent" value="blue" checked><span><i style="background:#2563EB"></i>Kék</span></label><label><input type="radio" name="accent" value="red"><span><i style="background:#FF3B45"></i>Piros</span></label><label><input type="radio" name="accent" value="pink"><span><i style="background:#FF4FA7"></i>Rózsa</span></label></div></fieldset>
+          </div>
+        </div>
+      </div>
+      <div class="phone"><img id="shot" src="assets/kepek/edzes.webp" width="780" height="1688" alt="Az app Edzés oldala" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -89,79 +106,87 @@
 <section id="edzoknek">
   <div class="wrap split">
     <div>
-      <h2>Edzőknek és klienseknek</h2>
-      <p class="sub">Az alkalmazás edzői módjában a kliens és az edző egy helyen tartja a kapcsolatot. </p>
-      <ul class="ticks">
-        <li>Kapcsolódás meghívókóddal</li>
-        <li>Edzéstervek küldése a kliensnek</li>
-        <li>Feladatok, teendők és jegyzetek</li>
-        <li>Üzenetek és alkalmazáson belüli értesítések</li>
-        <li>A kliens által megosztott edzések és étkezések áttekintése</li>
-      </ul>
+      <h2>Edzőként a klienseid is itt vannak</h2>
+      <p class="sub" style="margin:0">Az edzői módot a zárt teszt alatt lépésenként kapcsoljuk be, és csak nagykorúak használhatják. Ha edzőként tesztelnél, jelöld be a jelentkezésnél.</p>
     </div>
-    <div class="panel tall">
-      <span class="tag soon">Fokozatosan érhető el</span>
-      <h3 style="margin:14px 0 8px">Edzői mód</h3>
-      <p style="color:var(--muted);margin:0">Az edzői funkciókat a zárt tesztelés alatt lépésenként kapcsoljuk be. Az edzői mód csak nagykorú felhasználók számára érhető el.</p>
-    </div>
+    <ul class="ticks">
+      <li>Kapcsolódás meghívókóddal</li>
+      <li>Edzéstervek és feladatok küldése</li>
+      <li>Üzenetek, jegyzetek és értesítések</li>
+      <li>A kliens edzései és étkezései, ha ő megosztja őket</li>
+    </ul>
   </div>
 </section>
 
-<section id="booking">
-  <div class="wrap split">
-    <div class="panel tall">
-      <span class="tag soon">Fejlesztés alatt</span>
-      <h3 style="margin:14px 0 8px">PEAKVIA Booking</h3>
-      <p style="color:var(--muted);margin:0">Webes időpontfoglalás személyi edzőknél: a vendég regisztráció nélkül foglalhat, az edző visszaigazolja vagy elutasítja a kérést, a foglalás pedig egy személyes linken kezelhető.</p>
-    </div>
+<section id="beta" class="beta">
+  <div class="wrap beta-grid">
     <div>
-      <h2>Időpontfoglalás edzőknél</h2>
-      <p class="sub">A Booking szolgáltatás még nem nyilvános. Indulásakor itt tesszük közzé az elérhetőségét és a hozzá tartozó feltételeket.</p>
-      <ul class="ticks">
-        <li>Foglalási kérés, visszaigazolás és elutasítás</li>
-        <li>Lemondás és áthelyezés</li>
-        <li>Emlékeztető az edzés előtt</li>
-        <li>Foglaláskezelő link e-mailben</li>
-      </ul>
+      <h2>Jelentkezz a zárt bétára</h2>
+      <p class="sub">Ingyenes, és bármikor kiszállhatsz. Készülő app, ezért hibázhat: pont ezeket keressük veled.</p>
+      <ol class="trail">
+        <li><h3>Jelentkezel a Gmail-címeddel</h3><p>A jelentkezés egy levél, amelyet a saját Gmailedből küldesz nekünk.</p></li>
+        <li><h3>Megkapod a feltételeket</h3><p>Ha van hely, levélben elküldjük a tesztelői megállapodást. Egy válasszal fogadod el.</p></li>
+        <li><h3>Jön a telepítési link és a kódod</h3><p>A meghívókód csak a tiéd, és egyszer használható.</p></li>
+        <li><h3>Telepíted, és indulhat az első edzés</h3><p>Lépésről lépésre leírtuk <a href="telepites.html#iphone">iPhone-ra</a> és <a href="telepites.html#android">Androidra</a> is.</p></li>
+      </ol>
     </div>
-  </div>
-</section>
-
-<section id="levelek">
-  <div class="wrap">
-    <h2>Milyen e-maileket küldünk?</h2>
-    <p class="sub">Kizárólag tranzakciós, a felhasználó saját műveletéhez kapcsolódó leveleket küldünk. Hírlevelet, reklámot és tömeges levelet nem küldünk, és címlistát nem vásárolunk.</p>
     <div class="panel">
-      <table class="mails">
-        <thead><tr><th>Levél</th><th>Mikor kapod?</th><th>Feladó</th></tr></thead>
-        <tbody>
-          <tr><td>Regisztráció megerősítése</td><td>E-mail-címmel történő regisztráció után; a fiók csak a megerősítés után aktív.</td><td>fiok@peakvia.hu</td></tr>
-          <tr><td>Jelszó-visszaállítás</td><td>Ha az alkalmazásban új jelszót kérsz.</td><td>fiok@peakvia.hu</td></tr>
-          <tr><td>E-mail-cím módosítása, biztonsági értesítés</td><td>Ha a fiókod adatai változnak.</td><td>fiok@peakvia.hu</td></tr>
-          <tr><td>Foglalási levelek (Booking)</td><td>Foglalás, visszaigazolás, lemondás, áthelyezés, emlékeztető, kezelőlink – csak a saját foglalásodhoz.</td><td>ertesites@peakvia.hu</td></tr>
-        </tbody>
-      </table>
-      <p class="note" style="margin:20px 0 0">Ha egy címre a levél tartósan nem kézbesíthető, vagy a címzett levélszemétnek jelöli, arra a címre automatikusan nem küldünk több levelet. Ha nem te kérted a levelet, hagyd figyelmen kívül, vagy írj nekünk.<br><br>Az automatikus levelek küldését jelenleg vezetjük be; a fenti levelek a bevezetés után érkeznek.</p>
+      <form class="form" id="jelentkezes" novalidate>
+        <h3>Jelentkezés</h3>
+        <div class="field">
+          <label for="gmail">Gmail-címed</label>
+          <input class="input" id="gmail" name="gmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="nev@gmail.com" aria-describedby="e-gmail" required>
+          <p class="err" id="e-gmail" role="alert" hidden></p>
+        </div>
+        <fieldset class="field">
+          <legend>Milyen telefonod van?</legend>
+          <div class="seg"><label><input type="radio" name="telefon" value="iPhone"><span>iPhone</span></label><label><input type="radio" name="telefon" value="Android"><span>Android</span></label></div>
+          <p class="err" id="e-telefon" role="alert" hidden></p>
+          <p class="small" style="margin:9px 0 0">Az androidos változat még készül. Jelentkezni már lehet, a linket akkor küldjük, amikor elindul.</p>
+        </fieldset>
+        <div>
+          <label class="check"><input type="checkbox" name="kor"><span>Elmúltam 18 éves.</span></label>
+          <p class="err" id="e-kor" role="alert" hidden></p>
+          <label class="check"><input type="checkbox" name="edzo"><span>Edző vagyok, az edzői módot is kipróbálnám. (Nem kötelező.)</span></label>
+        </div>
+        <button class="btn primary" type="submit">Jelentkezés levélben</button>
+        <p class="small" style="margin:0">A címedet és a telefonod típusát csak a meghíváshoz és a teszt szervezéséhez használjuk, hirdetést nem küldünk rá. A leveledet a Zoho postafiókunk fogadja; ha meghívunk, a címed az Apple-höz vagy a Google-höz kerül, hogy telepíthess. Ha nem kapsz helyet, vagy meggondolod magad, legfeljebb 30 napig őrizzük. Törlést bármikor kérhetsz: support@peakvia.hu. Kezelő: Varju Márk egyéni vállalkozó (<a href="impresszum.html">impresszum</a>, <a href="adatkezeles.html">jogaid és az app adatkezelése</a>).</p>
+      </form>
+      <noscript><p class="note">Az űrlaphoz JavaScript kell. Enélkül írj a Gmail-címedről a <a href="mailto:support@peakvia.hu">support@peakvia.hu</a> címre: milyen telefonod van, és hogy elmúltál-e 18 éves.</p></noscript>
+      <div class="done" id="kesz" hidden>
+        <h3 id="kesz-cim" tabindex="-1">Már csak el kell küldened</h3>
+        <p>Nyisd meg a levelet, és nyomd meg a Küldés gombot. Enélkül nem kapjuk meg a jelentkezésed. Erről a címről küldd: <strong id="cimed" style="color:var(--text);overflow-wrap:anywhere"></strong></p>
+        <a class="btn" id="m-web" target="_blank" rel="noopener noreferrer">Megnyitás a Gmail weboldalán</a>
+        <a class="btn" id="m-app">Megnyitás a levelezőappban</a>
+        <p class="small" style="margin:6px 0 0">Nem nyílik meg? Másold ki, és küldd el a support@peakvia.hu címre:</p>
+        <pre class="letter" id="level"></pre>
+        <button class="btn" type="button" id="masol">Szöveg másolása</button>
+        <button class="btn" type="button" id="vissza">Vissza az űrlaphoz</button>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="kapcsolat">
-  <div class="wrap contact">
+  <div class="wrap split">
     <div>
-      <h2>Kapcsolat</h2>
-      <p class="sub">Kérdésed van az alkalmazással, a fiókoddal vagy egy kapott levéllel kapcsolatban? Írj nekünk.</p>
+      <h2>Kérdésed van?</h2>
+      <p class="sub">Írj az appról, a fiókodról vagy egy tőlünk kapott levélről.</p>
       <p class="mail-big"><a href="mailto:support@peakvia.hu">support@peakvia.hu</a></p>
     </div>
-    <div class="panel">
-      <h3 style="margin:0 0 8px">Hasznos oldalak</h3>
-      <ul class="ticks">
-        <li><a href="szolgaltatas.html">Szolgáltatási információk</a></li>
-        <li><a href="aszf.html">Általános szerződési feltételek</a></li>
-        <li><a href="adatkezeles.html">Adatkezelési tájékoztató</a></li>
-        <li><a href="impresszum.html">Impresszum</a></li>
-        <li><a href="fioktorles.html">Fiók törlése</a></li>
-      </ul>
+    <div class="rows">
+      <details><summary>Ki jelentkezhet?</summary><div class="in"><p>Bárki, aki elmúlt 18 éves, és van iPhone-ja vagy androidos telefonja. A helyek száma korlátozott, ezért a jelentkezés még nem meghívó.</p></div></details>
+      <details><summary>Miért kell Gmail-cím?</summary><div class="in"><p>Androidon a Google Play csak annak engedi a tesztverziót, akinek a Google-fiókját felvettük a listára. iPhone-on erre a címre küldjük a meghívót.</p></div></details>
+      <details id="levelek"><summary>Milyen leveleket küldtök?</summary><div class="in"><p>Csak a saját műveletedhez kapcsolódó leveleket. Hírlevelet, reklámot és tömeges levelet nem küldünk, és címlistát nem vásárolunk.</p>
+        <table class="mails"><thead><tr><th>Levél</th><th>Mikor kapod?</th><th>Feladó</th></tr></thead><tbody>
+          <tr><td>Regisztráció megerősítése</td><td>E-mailes regisztráció után; a fiók csak a megerősítés után aktív.</td><td>fiok@peakvia.hu</td></tr>
+          <tr><td>Jelszó-visszaállítás</td><td>Ha az alkalmazásban új jelszót kérsz.</td><td>fiok@peakvia.hu</td></tr>
+          <tr><td>E-mail-cím módosítása, biztonsági értesítés</td><td>Ha a fiókod adatai változnak.</td><td>fiok@peakvia.hu</td></tr>
+          <tr><td>Foglalási levelek (Booking)</td><td>Csak a saját foglalásodhoz, a Booking indulása után.</td><td>ertesites@peakvia.hu</td></tr>
+        </tbody></table>
+        <p style="margin-top:14px">Ha egy címre a levél tartósan nem kézbesíthető, vagy a címzett levélszemétnek jelöli, arra automatikusan nem küldünk többet. Ha nem te kérted a levelet, hagyd figyelmen kívül, vagy írj nekünk.</p></div></details>
+      <details id="booking"><summary>Mi az a PEAKVIA Booking?</summary><div class="in"><p>Webes időpontfoglalás személyi edzőknél. Fejlesztés alatt áll, még nem nyilvános, és a mostani bétának nem része. Az indulásakor itt tesszük közzé az elérhetőségét és a feltételeit.</p></div></details>
+      <details><summary>Hogyan törölhetem a fiókomat?</summary><div class="in"><p>Az appban: Profil, Beállítások, Fiók és profil, majd Fiók végleges törlése. Ha már nincs meg az app, a <a href="fioktorles.html">fióktörlési oldal</a> segít.</p></div></details>
     </div>
   </div>
 </section>
@@ -170,9 +195,10 @@
 <footer>
   <div class="wrap foot">
     <div>© 2026 PEAKVIA</div>
-    <nav><a href="szolgaltatas.html">Szolgáltatási információk</a><a href="aszf.html">ÁSZF</a><a href="adatkezeles.html">Adatkezelés</a><a href="impresszum.html">Impresszum</a><a href="fioktorles.html">Fióktörlés</a><a href="mailto:support@peakvia.hu">support@peakvia.hu</a></nav>
+    <nav aria-label="Lábléc"><a href="telepites.html">Telepítés</a><a href="szolgaltatas.html">Szolgáltatási információk</a><a href="aszf.html">ÁSZF</a><a href="adatkezeles.html">Adatkezelés</a><a href="impresszum.html">Impresszum</a><a href="fioktorles.html">Fióktörlés</a><a href="mailto:support@peakvia.hu">support@peakvia.hu</a></nav>
   </div>
 </footer>
 <script src="assets/site.js" defer></script>
+<script src="assets/fooldal.js" defer></script>
 </body>
 </html>
