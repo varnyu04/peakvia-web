@@ -204,7 +204,7 @@
       </div>
       <p id="eyebrow" class="eyebrow">Jelszó-visszaállítás</p>
       <h1 id="title">Új jelszó</h1>
-      <p id="message" class="msg">Add meg az új jelszavadat. Legalább 8 karakter, betű és szám.</p>
+      <p id="message" class="msg">Add meg az új jelszavadat. Legalább 10 karakter, betű és szám.</p>
 
       <form id="form" class="hidden" autocomplete="off" novalidate>
         <div class="field">
@@ -230,7 +230,7 @@
         </div>
         <ul class="reqs" aria-live="polite">
           <li id="helper" class="helper">Követelmények</li>
-          <li id="req-len">Legalább 8 karakter</li>
+          <li id="req-len">Legalább 10 karakter</li>
           <li id="req-mix">Betű és szám is</li>
           <li id="req-match">A két jelszó egyezik</li>
         </ul>
@@ -267,12 +267,12 @@
       ];
       var T = {
         hu: {
-          docTitle: "PEAKVIA — Új jelszó", title: "Új jelszó", intro: "Add meg az új jelszavadat. Legalább 8 karakter, betű és szám.",
+          docTitle: "PEAKVIA — Új jelszó", title: "Új jelszó", intro: "Add meg az új jelszavadat. Legalább 10 karakter, betű és szám.",
           lPassword: "Új jelszó", lConfirm: "Új jelszó újra", submit: "Jelszó mentése",
           errTitle: "A link lejárt vagy már felhasználták",
           errMsg: "A link lejárt vagy már felhasználták. Kérj új jelszó-visszaállító e-mailt az alkalmazásban (Bejelentkezés → Elfelejtett jelszó).",
           okTitle: "Kész!", okMsg: "A jelszavad frissült. Térj vissza a PEAKVIA alkalmazásba, és lépj be az új jelszóval.",
-          tooShort: "A jelszónak legalább 8 karakternek kell lennie.", needMix: "A jelszónak tartalmaznia kell betűt és számot.",
+          tooShort: "A jelszónak legalább 10 karakternek kell lennie.", needMix: "A jelszónak tartalmaznia kell betűt és számot.",
           mismatch: "A két jelszó nem egyezik.", same: "Az új jelszó nem egyezhet a régivel.",
           weak: "A jelszó túl gyenge. Válassz hosszabb, betűt és számot is tartalmazó jelszót.",
           aal: "A fiókodon kétlépcsős azonosítás van bekapcsolva. A jelszót az alkalmazásban, bejelentkezés után változtasd meg.",
@@ -280,19 +280,19 @@
           generic: function (st) { return "A mentés nem sikerült (HTTP " + st + "). Próbáld újra, vagy kérj új linket az alkalmazásban."; },
           network: "Hálózati hiba. Próbáld újra.",
           eyebrowForm: "Jelszó-visszaállítás", eyebrowOk: "Jelszó frissítve", eyebrowErr: "Jelszó-visszaállítás",
-          reqTitle: "Követelmények", reqLen: "Legalább 8 karakter", reqMix: "Betű és szám is", reqMatch: "A két jelszó egyezik",
+          reqTitle: "Követelmények", reqLen: "Legalább 10 karakter", reqMix: "Betű és szám is", reqMatch: "A két jelszó egyezik",
           saving: "Mentés…", show: "Jelszó megjelenítése", hide: "Jelszó elrejtése",
           secure: "Titkosított kapcsolat. A jelszavadat ez az oldal nem tárolja.",
           openApp: "Megnyitás az alkalmazásban", hint: "Ha a gomb nem működik, nyisd meg a PEAKVIA alkalmazást a telefonodon.",
           hintErr: "Az alkalmazásban: Bejelentkezés → Elfelejtett jelszó.", privacy: "Adatkezelés"
         },
         en: {
-          docTitle: "PEAKVIA — New password", title: "New password", intro: "Enter your new password. At least 8 characters, with letters and numbers.",
+          docTitle: "PEAKVIA — New password", title: "New password", intro: "Enter your new password. At least 10 characters, with letters and numbers.",
           lPassword: "New password", lConfirm: "New password again", submit: "Save password",
           errTitle: "This link has expired or has already been used",
           errMsg: "This link has expired or has already been used. Request a new password reset email in the app (Sign in → Forgot password).",
           okTitle: "Done!", okMsg: "Your password has been updated. Go back to the PEAKVIA app and sign in with your new password.",
-          tooShort: "The password must be at least 8 characters long.", needMix: "The password must contain letters and numbers.",
+          tooShort: "The password must be at least 10 characters long.", needMix: "The password must contain letters and numbers.",
           mismatch: "The two passwords do not match.", same: "The new password must be different from the old one.",
           weak: "This password is too weak. Choose a longer one with letters and numbers.",
           aal: "Two-step verification is enabled on your account. Change your password in the app after signing in.",
@@ -300,7 +300,7 @@
           generic: function (st) { return "Saving failed (HTTP " + st + "). Try again, or request a new link in the app."; },
           network: "Network error. Please try again.",
           eyebrowForm: "Password reset", eyebrowOk: "Password updated", eyebrowErr: "Password reset",
-          reqTitle: "Requirements", reqLen: "At least 8 characters", reqMix: "Letters and numbers", reqMatch: "Both passwords match",
+          reqTitle: "Requirements", reqLen: "At least 10 characters", reqMix: "Letters and numbers", reqMatch: "Both passwords match",
           saving: "Saving…", show: "Show password", hide: "Hide password",
           secure: "Encrypted connection. This page does not store your password.",
           openApp: "Open in the app", hint: "If the button does not work, open the PEAKVIA app on your phone.",
@@ -356,7 +356,7 @@
       function updateReqs() {
         var pw = document.getElementById("password").value || "";
         var cf = document.getElementById("confirm").value || "";
-        var len = pw.length >= 8;
+        var len = pw.length >= 10;
         var mix = /[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]/.test(pw) && /\d/.test(pw);
         mark("req-len", len); mark("req-mix", mix); mark("req-match", pw.length > 0 && pw === cf);
         var score = !pw ? 0 : (len && mix ? ((pw.length >= 12 || /[^A-Za-z0-9]/.test(pw)) ? 3 : 2) : 1);
@@ -370,7 +370,7 @@
 
       // ---- logika (a 2026-12-21-es változattal azonos) ----
       function passwordClientError(password) {
-        if (password.length < 8) return "tooShort";
+        if (password.length < 10) return "tooShort";
         if (!/[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű]/.test(password) || !/\d/.test(password)) return "needMix";
         return null;
       }
